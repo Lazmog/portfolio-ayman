@@ -1,12 +1,12 @@
 import QG_1 from "../assets/imgProjets/QG_1.png";
-import QG_2 from "../assets/imgProjets/QG_2.jpg";
-import QG_3 from "../assets/imgProjets/QG_3.jpg";
-import QG_4 from "../assets/imgProjets/QG_4.jpg";
-import QG_5 from "../assets/imgProjets/QG_5.jpg";
-import QG_6 from "../assets/imgProjets/QG_6.jpg";
-import QG_7 from "../assets/imgProjets/QG_7.jpg";
-import QG_8 from "../assets/imgProjets/QG_8.jpg";
-import QG_9 from "../assets/imgProjets/QG_9.jpg";
+import QG_2 from "../assets/imgProjets/QG_2.JPG";
+import QG_3 from "../assets/imgProjets/QG_3.JPG";
+import QG_4 from "../assets/imgProjets/QG_4.JPG";
+import QG_5 from "../assets/imgProjets/QG_5.JPG";
+import QG_6 from "../assets/imgProjets/QG_6.JPG";
+import QG_7 from "../assets/imgProjets/QG_7.JPG";
+import QG_8 from "../assets/imgProjets/QG_8.JPG";
+import QG_9 from "../assets/imgProjets/QG_9.JPG";
 
 import ts_1 from "../assets/imgProjets/ts_1.png";
 import ts_2 from "../assets/imgProjets/ts_2.png";
@@ -34,13 +34,13 @@ import candb_4 from "../assets/imgProjets/candb_4.png";
 
 import sage_1 from "../assets/imgProjets/sage_1.png";
 
-import ptf_1 from "../assets/imgProjets/ptf_1.jpg";
-import ptf_2 from "../assets/imgProjets/ptf_2.jpg";
-import ptf_3 from "../assets/imgProjets/ptf_3.jpg";
-import ptf_4 from "../assets/imgProjets/ptf_4.jpg";
-import ptf_5 from "../assets/imgProjets/ptf_5.jpg";
-import ptf_6 from "../assets/imgProjets/ptf_6.jpg";
-import ptf_7 from "../assets/imgProjets/ptf_7.jpg";
+import ptf_1 from "../assets/imgProjets/ptf_1.JPG";
+import ptf_2 from "../assets/imgProjets/ptf_2.JPG";
+import ptf_3 from "../assets/imgProjets/ptf_3.JPG";
+import ptf_4 from "../assets/imgProjets/ptf_4.JPG";
+import ptf_5 from "../assets/imgProjets/ptf_5.JPG";
+import ptf_6 from "../assets/imgProjets/ptf_6.JPG";
+import ptf_7 from "../assets/imgProjets/ptf_7.JPG";
 
 
 
