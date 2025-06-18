@@ -165,7 +165,7 @@ const projets = [
         category: "Académique",
         description: "Ce portfolio est un site web que j’ai entièrement développé en React pour présenter mes projets, mes compétences, mon parcours et me permettre d’être contacté facilement. Il reflète mon univers, mon identité visuelle et mon évolution dans le développement web. L’objectif de ce projet était de créer une vitrine professionnelle moderne, responsive, fluide et agréable à parcourir, tout en mettant en valeur mes réalisations et mon profil de développeur.",
         images: [ptf_2, ptf_3, ptf_4, ptf_5, ptf_6, ptf_7],
-        github: "",
+        github: "https://github.com/Lazmog/portfolio-ayman",
         technologiesUtiliser: [react, html, css],
         site: "",
         competencesAC: [
