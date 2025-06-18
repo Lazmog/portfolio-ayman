@@ -1,0 +1,783 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+}
+
+:root {
+  --background-color: #DAE7EE;
+  --primary-color: #397de4;
+  --primary-hover-color: #598edd;
+  --secondary-color: #1164e3;
+  --text-main-color: #232323;
+  --border-color: #343639;
+  --text-secondary-color: #525760;
+  --filter-default-color: #4a70aa;
+  --filter-active-color: #0c4191;
+  --card-background: #f4f6fd;
+  --link-hover-color: #2c60b3;
+  --footer-background: #0984E3;
+  --grey: #919191;
+  --white: #ffffff;
+}
+
+body.dark-theme {
+  --background-color: #121212;
+  --primary-color: #6495ed;
+  --primary-hover-color: #87aef5;
+  --secondary-color: #3a5fcd;
+  --text-main-color: #f0f0f0;
+  --border-color: #666666;
+  --text-secondary-color: #bbbbbb;
+  --filter-default-color: #87aef5;
+  --filter-active-color: #aecbfa;
+  --card-background: #1f1f1f;
+  --link-hover-color: #2c60b3;
+  --footer-background: #1a1a1a;
+  --grey: #919191;
+  --white: #f5f5f5;
+}
+
+html{
+  scroll-behavior: smooth;
+}
+body {
+  width: 100%;
+  height: 100%;
+  background: var(--background-color);
+}
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+/*################################################*/
+/*##################### HEADER ###################*/
+/*################################################*/
+
+
+.header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 27rem;
+  height: 4rem;
+}
+
+.header a{
+  color: var(--primary-color);
+}
+
+.logo{
+  font-weight: bold;
+  opacity: 0;
+  transform: translateX(-60px); /* Position de départ hors écran */
+  animation: slideInFromLeft 1s ease-out forwards;
+  animation-delay: 0.2s; /* optionnel : petit délai */
+}
+
+.logo:hover, .material-symbols-outlined:hover{
+  color: var(--primary-hover-color);
+  transition: .3s;
+}
+
+.material-symbols-outlined{
+  font-size: 2rem;
+  color: var(--primary-color);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateX(60px); /* Position de départ hors écran */
+  animation: slideInFromLeft 1s ease-out forwards;
+  animation-delay: 0.2s; /* optionnel : petit délai */
+}
+
+.navbar{
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  background: var(--primary-color);
+  height: 100%;
+  padding: 0 5rem;
+  border-radius: 0 0 3rem 3rem;
+  opacity: 0;
+  transform: translateY(-10px); /* Position de départ hors écran */
+  animation: slideInFromLeft 0.4s ease-out forwards;
+  animation-delay: 0.2s; /* optionnel : petit délai */
+}
+
+.navbar a{
+  color: var(--white);
+  opacity: 0;
+  transform: translateY(-40px); /* Position de départ hors écran */
+  animation: slideInFromLeft 0.5s ease-out forwards;
+  animation-delay: 0.2s; /* optionnel : petit délai */
+  transition: color 0.3s ease;
+}
+
+.navbar a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: var(--white);
+  transition: width 0.3s ease;
+}
+
+.navbar a:hover::after {
+  width: 100%;
+}
+
+.navbar a:hover {
+  filter: drop-shadow(0px 0px 10px var(--white));
+}
+
+.header.scrolled {
+  background-color: var(--primary-color); /* ou une autre couleur si tu veux */
+  padding: 0 2rem; /* réduit pour prendre toute la largeur */
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+  transition: all 0.3s ease;
+}
+
+/* Optionnel : changement de couleur du texte au scroll */
+.header.scrolled .logo,
+.header.scrolled .material-symbols-outlined {
+  color: var(--white);
+}
+
+.header.scrolled .navbar {
+  background-color: transparent;
+  padding: 0;
+}
+
+.header.scrolled .navbar a {
+  color: var(--white);
+}
+
+
+/*################################################*/
+/*################## PRESENTATION ################*/
+/*################################################*/
+
+
+#content{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 3rem;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+
+.containerPresentationPersonnel{
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  background: linear-gradient(180deg,rgba(57, 126, 229, 1) 0%, rgba(166, 200, 247, 1) 77%);
+  border-radius: 20rem 20rem 1rem 1rem;
+  overflow: hidden;
+  width: 30%;
+  opacity: 0;
+  height: 500px;
+  transform: translateY(-50px); /* Position de départ hors écran */
+  animation: slideInFromLeft 1s ease-out forwards;
+  animation-delay: 0.2s; /* optionnel : petit délai */
+}
+
+.containerPresentationPersonnel img{
+  width: 105%;
+  height: 85%;
+}
+
+@keyframes slideInFromLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.blocPresentationPersonnel{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 500px;
+  word-wrap: break-word; /* Permet de couper les mots trop longs */
+  overflow: hidden; /* Empêche le débordement de contenu */
+  text-overflow: ellipsis; /* Ajoute "..." pour indiquer le débordement */
+  padding: 1rem; /* Ajoute un peu d'espace à l'intérieur */
+  background: none;
+  color: var(--text-main-color);
+  filter: drop-shadow(0px 1px 3px rgba(104, 104, 104, 0.7));
+  opacity: 0;
+  transform: translateY(-40px); /* Position de départ hors écran */
+  animation: slideInFromLeft 1s ease-out forwards;
+  animation-delay: 0.2s; /* optionnel : petit délai */
+}
+
+.blocPresentationPersonnel h2{
+  word-break: break-word;
+  hyphens: auto;
+}
+
+.LienGITLINKCV {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* Icônes — taille et couleur par défaut */
+.icon {
+  font-size: 2.2rem;      /* même taille sur tous les écrans */
+  color: #444;            /* gris foncé */
+  transition: color 0.3s;
+}
+
+/* Couleurs spécifiques + hover */
+.icon.linkedin {
+  color: var(--secondary-color);
+}
+.icon.github   {
+  color: var(--secondary-color);
+}
+
+.icon.linkedin:hover {
+  color: var(--primary-color);
+} /* plus clair au survol */
+.icon.github:hover   {
+  color: var(--primary-color);
+} /* idem */
+
+.monCV{
+  padding: 1rem 2rem;
+  border-radius: 0.5rem;
+  border: 2px solid var(--secondary-color);
+  color: var(--secondary-color);
+  font-weight: bold;
+  opacity: 0;
+  transform: translateY(-50px); /* Position de départ hors écran */
+  animation: slideInFromLeft 1s ease-out forwards;
+  animation-delay: 0.2s; /* optionnel : petit délai */
+}
+
+.monCV:hover{
+  background: var(--primary-color);
+  color: var(--white);
+  transition: .7s;
+  border: 2px solid var(--primary-color);
+}
+
+/*################################################*/
+/*################ A PROPOS DE MOI ###############*/
+/*################################################*/
+
+#AproposDeMoi{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+  padding-top: 6rem;
+  width: 80%;
+  gap: 2rem;
+}
+
+#AproposDeMoi h2{
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+#AproposDeMoi a{
+  background-color: var(--primary-color);
+  color: var(--white);
+  padding: 1rem 1.5rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+#AproposDeMoi a:hover{
+  background: var(--secondary-color);
+  transition: 1s;
+  box-shadow: 0px 0px 19px 3px var(--secondary-color);
+}
+
+.AproposDeMoiDetails{
+  display: flex;
+  align-items: center;
+  width: 70%;
+  gap: 3rem;
+}
+
+.AproposDeMoiDetails p{
+  color: var(--text-secondary-color);
+  line-height: 1.7;
+  width: 70%;
+}
+
+.AproposDeMoiDetails img{
+  width: 400px;
+  height: 320px;
+  border-radius: 15px;
+  opacity: 0.9;
+}
+
+/*################################################*/
+/*#################  COMPETENCES #################*/
+/*################################################*/
+
+.mesCompetencesContainer{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+  padding-top: 6rem;
+  width: 70%;
+  gap: 2rem;
+}
+
+.mesCompetencesContainer h2{
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+.filtreTechnos{
+  display: flex;
+  gap: 2rem;
+}
+
+.filtreTechnos h3{
+  color: var(--filter-default-color);
+  cursor: pointer;
+  position: relative;
+}
+
+.filtreTechnos h3:hover, .filtreTechnos h3.active{
+  color: var(--filter-active-color);
+  filter: drop-shadow(0px 0px 2px var(--primary-color));
+  transition: color 0.3s ease;
+}
+
+.filtreTechnos h3::after, .filtreTechnos h3.active::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: var(--filter-active-color);
+  transition: width 0.6s ease;
+}
+
+.filtreTechnos h3.active::after{
+  width: 100%;
+}
+
+.filtreTechnos h3:hover::after {
+  width: 100%;
+}
+
+.mesCompetences{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 50%;
+  gap: 1rem;
+}
+
+.cardCompetences{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100px;
+  gap: 0.3rem;
+  padding: 15px;
+  background: var(--card-background);
+  border-radius: 0.5rem;
+}
+
+.cardCompetences img{
+  width: 50px;
+}
+
+.cardCompetences p{
+  font-size: 15px;
+  color: var(--text-main-color);
+}
+
+/*################################################*/
+/*#################### PROJETS ###################*/
+/*################################################*/
+
+#MesProjets{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+  padding-top: 6rem;
+  width: 70%;
+  gap: 2rem;
+}
+
+#MesProjets h2{
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+.MesProjetsContainer {
+  display: flex;
+  flex-wrap: nowrap;          /* ← ne pas permettre de retour à la ligne */
+  gap: 1.5rem;
+  overflow-x: auto;           /* ← active le scroll horizontal */
+  scroll-behavior: smooth;
+  max-width: 100%;
+  padding: 1rem;
+}
+
+.MesProjetsContainer::-webkit-scrollbar {
+  height: 8px;
+}
+
+.MesProjetsContainer::-webkit-scrollbar-thumb {
+  background: #6b9ce5;
+  border-radius: 4px;
+}
+
+.MesProjetsContainer::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.projetCard {
+  flex: 0 0 auto;
+  width: 220px;
+  background: var(--card-background);
+  padding: 1rem;
+  border-radius: 1rem;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.projetCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.projetCard img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+.projetCard h3 {
+  margin-top: 0.8rem;
+  font-size: 1.1rem;
+  color: var(--filter-active-color);
+}
+
+/* MODALE */
+.modalBackdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modalContent {
+  background: var(--white);
+  border-radius: 1rem;
+  padding: 2rem;
+  max-width: 800px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  margin-top: 5%;
+}
+
+.modalContent h1 {
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+/* Swiper */
+.swiper {
+  width: 100%;
+  height: 300px;
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+}
+
+.swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+/* GitHub link */
+.modalContent a {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--primary-color);
+  color: var(--white);
+  text-decoration: none;
+  border-radius: 0.5rem;
+  transition: background-color 0.3s ease;
+}
+
+.modalContent a:hover {
+  background-color: var(--link-hover-color);
+}
+
+.lienSite{
+  margin-left: 10px;
+}
+
+
+.filtreProjets{
+  display: flex;
+  gap: 2rem;
+}
+
+.filtreProjets h3{
+  color: var(--filter-default-color);
+  cursor: pointer;
+  position: relative;
+}
+
+.filtreProjets h3:hover, .filtreProjets h3.active{
+  color: var(--filter-active-color);
+  filter: drop-shadow(0px 0px 2px var(--primary-color));
+  transition: color 0.3s ease;
+}
+
+.filtreProjets h3::after, .filtreProjets h3.active::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: var(--filter-active-color);
+  transition: width 0.6s ease;
+}
+
+.filtreProjets h3.active::after{
+  width: 100%;
+}
+
+.filtreProjets h3:hover::after {
+  width: 100%;
+}
+
+.descriptionProjet, .technologiesUtiliser{
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.descriptionProjet h3, .technologiesUtiliser h3, .competencesRA h3{
+  color: var(--primary-color);
+}
+
+.descriptionProjet hr, .technologiesUtiliser hr{
+  height: 3px;
+  background: #333;
+}
+
+.descriptionProjet p{
+  font-size: 1rem;
+  color: #333;
+}
+
+.technos-list{
+  display: flex;
+  gap: 1rem;
+}
+
+.technos-list img{
+  width: 50px;
+}
+
+.competencesRA {
+  margin-top: 1.5rem;
+}
+
+.competencesRA ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.competencesRA li {
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+}
+
+/*################################################*/
+/*#################### CONTACT ###################*/
+/*################################################*/
+
+
+
+
+#containerContact{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 50%;
+  padding-top: 6rem;
+  border-radius: 10px;
+  margin: 0 auto;
+}
+
+#containerContact h2{
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 2rem;
+  text-decoration: underline;
+}
+
+#containerContact:focus-within{
+  animation: none;
+}
+
+.formContact{
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  gap: 1.5rem;
+  padding-left: 1rem;
+}
+
+.formContact input{
+  height: 40px;
+  background: transparent;
+  border: 1px solid var(--text-secondary-color);
+  border-radius: 5px;
+  text-indent: 10px;
+  outline: none;
+}
+
+.formContact input::placeholder, .formContact input:read-write, .formContact textarea::placeholder, .formContact textarea:read-write{
+  color: var(--text-secondary-color);
+  font-weight: bold;
+}
+
+.formContact input:focus, .formContact textarea:focus{
+  backdrop-filter: blur(100px);
+  border: 2px solid var(--text-secondary-color);
+}
+
+.formContact textarea{
+  height: 150px;
+  background: transparent;
+  border: 1px solid var(--text-secondary-color);
+  border-radius: 5px;
+  padding: 10px;
+  outline: none;
+  resize: none;
+}
+
+.formContact button{
+  padding: 1rem 2rem;
+  width: 50%;
+  border-radius: 5px;
+  outline: none;
+  color: var(--white);
+  cursor: pointer;
+  background: var(--secondary-color);
+  border: none;
+}
+
+.formContact button:hover{
+  background: var(--primary-color);
+  color: var(--white);
+  transition: .7s;
+  box-shadow: 0px 0px 19px 3px var(--primary-color);
+}
+
+.infoContact{
+  color: var(--text-secondary-color);
+  font-weight: 200;
+
+}
+
+.infoEmail{
+  color: var(--text-secondary-color);
+  font-optical-sizing: auto;
+  font-weight: 800;
+}
+
+
+
+/*################################################*/
+/*##################### FOOTER ###################*/
+/*################################################*/
+
+footer{
+  margin-top: 10rem;
+}
+
+.containerFooter{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 5rem;
+  width: 80%;
+  margin: 0 auto;
+  background: var(--footer-background);
+  border-radius: 1000px 1000px 0 0;
+  gap: 3rem;
+  color: var(--white);
+}
+
+.containerFooter h1{
+  font-size: 2.5rem;
+}
+
+.lienFooter{
+  display: flex;
+  gap: 2rem;
+}
+
+.lienFooter a{
+  color: var(--white);
+}
+
+.lienFooter a:hover{
+  filter: drop-shadow(0px 0px 10px var(--white));
+  transition: .5s;
+}
+
+.containerFooter p{
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+.containerFooter p span{
+  font-weight: 700;
+}
+
+
