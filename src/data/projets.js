@@ -34,13 +34,27 @@ import candb_4 from "../assets/imgProjets/candb_4.png";
 
 import sage_1 from "../assets/imgProjets/sage_1.png";
 
-import ptf_1 from "../assets/imgProjets/ptf_1.JPG";
-import ptf_2 from "../assets/imgProjets/ptf_2.JPG";
-import ptf_3 from "../assets/imgProjets/ptf_3.JPG";
-import ptf_4 from "../assets/imgProjets/ptf_4.JPG";
-import ptf_5 from "../assets/imgProjets/ptf_5.JPG";
-import ptf_6 from "../assets/imgProjets/ptf_6.JPG";
-import ptf_7 from "../assets/imgProjets/ptf_7.JPG";
+import ptf_v1_1 from "../assets/imgProjets/ptf_v1_1.JPG";
+import ptf_v1_2 from "../assets/imgProjets/ptf_v1_2.JPG";
+import ptf_v1_3 from "../assets/imgProjets/ptf_v1_3.JPG";
+import ptf_v1_4 from "../assets/imgProjets/ptf_v1_4.JPG";
+import ptf_v1_5 from "../assets/imgProjets/ptf_v1_5.JPG";
+import ptf_v1_6 from "../assets/imgProjets/ptf_v1_6.JPG";
+import ptf_v1_7 from "../assets/imgProjets/ptf_v1_7.JPG";
+
+
+import ptf_v2_1 from "../assets/imgProjets/ptf_v2_1.JPG";
+import ptf_v2_2 from "../assets/imgProjets/ptf_v2_2.JPG";
+import ptf_v2_3 from "../assets/imgProjets/ptf_v2_3.JPG";
+import ptf_v2_4 from "../assets/imgProjets/ptf_v2_4.JPG";
+import ptf_v2_5 from "../assets/imgProjets/ptf_v2_5.JPG";
+import ptf_v2_6 from "../assets/imgProjets/ptf_v2_6.JPG";
+
+import wstf69_1 from "../assets/imgProjets/wstf69_1.png";
+import wstf69_2 from "../assets/imgProjets/wstf69_2.png";
+import wstf69_3 from "../assets/imgProjets/wstf69_3.png";
+import wstf69_4 from "../assets/imgProjets/wstf69_4.png";
+import wstf69_5 from "../assets/imgProjets/wstf69_5.png";
 
 
 
@@ -160,11 +174,29 @@ const projets = [
     },
     {
         id: 6,
+        title: "WestFood69 – Site vitrine",
+        image: wstf69_1,
+        category: "Personnel",
+        description: "WestaFood69 est un site vitrine présentant une cuisinière indépendante qui propose des plats faits maison d’Afrique de l’Ouest à Lyon. Le site permet de découvrir la carte et de la contacter facilement pour commander.",
+        images: [wstf69_1, wstf69_2, wstf69_3, wstf69_4, wstf69_5],
+        github: "https://github.com/Lazmog/WestaFood69",
+        technologiesUtiliser: [react],
+        site: "https://westa-food69.vercel.app/",
+        competencesAC: [
+            { competence: "Réaliser", ac: "AC11.01 – Implémenter des conceptions simples" },
+            { competence: "Réaliser", ac: "AC11.04 – Développer des interfaces utilisateurs" },
+            { competence: "Optimiser", ac: "AC21.02 – Prendre en compte l’accessibilité et l’ergonomie" },
+            { competence: "Conduire", ac: "AC51.01 – Identifier les besoins métier" },
+            { competence: "Conduire", ac: "AC51.02 – Proposer une solution adaptée aux besoins" }
+        ]
+    },
+    {
+        id: 7,
         title: "Portfolio V1",
-        image: ptf_1,
+        image: ptf_v1_1,
         category: "Académique",
         description: "Ce portfolio est un site web que j’ai entièrement développé en React pour présenter mes projets, mes compétences, mon parcours et me permettre d’être contacté facilement. Il reflète mon univers, mon identité visuelle et mon évolution dans le développement web. L’objectif de ce projet était de créer une vitrine professionnelle moderne, responsive, fluide et agréable à parcourir, tout en mettant en valeur mes réalisations et mon profil de développeur.",
-        images: [ptf_2, ptf_3, ptf_4, ptf_5, ptf_6, ptf_7],
+        images: [ptf_v1_2, ptf_v1_3, ptf_v1_4, ptf_v1_5, ptf_v1_6, ptf_v1_7],
         github: "https://github.com/Lazmog/portfolio-ayman",
         technologiesUtiliser: [react, html, css],
         site: "https://portfolio-ayman-0qyd.onrender.com/",
@@ -172,6 +204,45 @@ const projets = [
             { competence: "Réaliser", ac: "AC11.01 – Implémenter des conceptions simples" },
             { competence: "Réaliser", ac: "AC11.04 – Développer des interfaces utilisateurs" },
             { competence: "Optimiser", ac: "AC21.02 – Prendre en compte l’accessibilité et l’ergonomie" }
+        ]
+    },
+    {
+        id: 8,
+        title: "Portfolio V2",
+        image: ptf_v2_1,
+        category: "Académique",
+        description: "Ce portfolio est un site web que j’ai entièrement développé en React pour présenter mes projets, mes compétences, mon parcours et me permettre d’être contacté facilement. Il reflète mon univers, mon identité visuelle et mon évolution dans le développement web. L’objectif de ce projet était de créer une vitrine professionnelle moderne, responsive, fluide et agréable à parcourir, tout en mettant en valeur mes réalisations et mon profil de développeur.",
+        images: [ptf_v2_1, ptf_v2_2, ptf_v2_3, ptf_v2_4, ptf_v2_5, ptf_v2_6],
+        github: "https://github.com/Lazmog/portfolio-ayman",
+        technologiesUtiliser: [react, html, css],
+        site: "https://portfolio-ayman-0qyd.onrender.com/",
+        competencesAC: [
+            { competence: "Réaliser", ac: "AC11.01 – Implémenter des conceptions simples" },
+            { competence: "Réaliser", ac: "AC11.04 – Développer des interfaces utilisateurs" },
+            { competence: "Optimiser", ac: "AC21.02 – Prendre en compte l’accessibilité et l’ergonomie" }
+        ]
+    },
+    {
+        id: 9,
+        title: "Projet ERP SageX3 - Vertical Location",
+        image: sage_1,
+        category: "Professionnel",
+        description: "Dans le cadre de mon alternance chez SRA Informatique, j’ai participé à la refonte complète d’un vertical dédié à la gestion de location dans l’ERP Sage X3. L’objectif était de remplacer un ancien vertical mal conçu, contenant de nombreux bugs et difficile à maintenir. Nous avons développé une nouvelle version plus propre, stable et générique, afin qu’elle puisse être utilisée par différentes entreprises spécialisées dans la location. Ce vertical constitue désormais une base commune, qui peut ensuite être adaptée avec des développements spécifiques selon les besoins de certains clients. Ce nouveau vertical a déjà été adopté par l’entreprise Airstar, leader mondial dans la conception et la fabrication de ballons éclairants.",
+        images: [sage_1],
+        github: "",
+        technologiesUtiliser: [sagex3, l4g],
+        site: "",
+        competencesAC: [
+            { competence: "Réaliser", ac: "AC11.01 – Implémenter des conceptions simples" },
+            { competence: "Réaliser", ac: "AC11.03 – Faire des essais et évaluer leurs résultats" },
+            { competence: "Optimiser", ac: "AC21.03 – Appliquer les bonnes pratiques de programmation" },
+            { competence: "Optimiser", ac: "AC21.04 – Vérifier et valider par les tests" },
+            { competence: "Administrer", ac: "AC31.01 – Choisir et implémenter une architecture adaptée" },
+            { competence: "Administrer", ac: "AC31.03 – Intégrer des solutions en production" },
+            { competence: "Gérer", ac: "AC14.01 – Mettre à jour et interroger une base relationnelle" },
+            { competence: "Gérer", ac: "AC24.03 – Restituer les données par programmation" },
+            { competence: "Collaborer", ac: "AC41.01 – Adapter sa communication aux différents interlocuteurs" },
+            { competence: "Conduire", ac: "AC51.02 – Proposer une solution adaptée aux besoins" }
         ]
     }
 ];

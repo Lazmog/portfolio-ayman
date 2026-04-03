@@ -37,25 +37,54 @@ function Header() {
         }
     }, [darkMode]);
 
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
     return (
-        <>
-            <header className={scrolled ? "header scrolled" : "header"}>
-                <a className="logo" href="#content">Ayman</a>
-                <nav className="navbar">
+        <header className={`${scrolled ? "header scrolled" : "header"} ${mobileMenuOpen ? "menu-open" : ""}`}>
+            <div className="header-container glass">
+                <a className="logo" href="#content" onClick={() => setMobileMenuOpen(false)}>Ayman</a>
+
+                {/* Desktop Navbar */}
+                <nav className="navbar desktop-only">
                     <a href="#AproposDeMoi">À propos</a>
+                    <a href="#MesCompetences">Mes compétences</a>
                     <a href="#MesProjets">Mes projets</a>
                     <a href="#containerContact">Contact</a>
                 </nav>
-                <span
-                    className="material-symbols-outlined"
-                    onClick={() => setDarkMode(prev => !prev)}
-                    title="Changer le thème"
-                    style={{userSelect: "none", cursor: "pointer"}}
-                >
-                {darkMode ? "brightness_5" : "brightness_4"}
-            </span>
-            </header>
-        </>
+
+                <div className="header-actions">
+                    <div
+                        className="theme-toggle"
+                        onClick={() => setDarkMode(prev => !prev)}
+                        title="Changer le thème"
+                    >
+                        <span className="material-symbols-outlined">
+                            {darkMode ? "brightness_5" : "brightness_4"}
+                        </span>
+                    </div>
+
+                    {/* Hamburger Menu Icon */}
+                    <div
+                        className="hamburger"
+                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    >
+                        <span className="material-symbols-outlined">
+                            {mobileMenuOpen ? "close" : "menu"}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            {/* Mobile Navigation Drawer */}
+            <div className={`mobile-nav glass ${mobileMenuOpen ? "open" : ""}`}>
+                <nav>
+                    <a href="#AproposDeMoi" onClick={() => setMobileMenuOpen(false)}>À propos</a>
+                    <a href="#MesCompetences" onClick={() => setMobileMenuOpen(false)}>Mes compétences</a>
+                    <a href="#MesProjets" onClick={() => setMobileMenuOpen(false)}>Mes projets</a>
+                    <a href="#containerContact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
+                </nav>
+            </div>
+        </header>
     )
 }
 

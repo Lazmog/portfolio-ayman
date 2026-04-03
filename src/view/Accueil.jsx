@@ -2,8 +2,8 @@
 import Header from "../component/header.jsx";
 
 import moi from "../assets/moi.png"
-import Apropos from "../assets/apropos2.png"
-import {Link} from "react-router-dom";
+import Apropos from "../assets/apropos3.jpg"
+import { Link } from "react-router-dom";
 import Footer from "../component/Footer.jsx";
 import { useState } from "react";
 import technologies from "../data/technologies.js";
@@ -21,74 +21,174 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 
 
-function Presentation(){
+function Presentation() {
     return (
-        <>
-            <div id="content">
-                <div className="blocPresentationPersonnel">
-                    <p>Salut, je suis</p>
-                    <h2>HMIMDI Ayman</h2>
-                    <p>Apprenti Développeur Full Stack</p>
-                </div>
-                <div className="containerPresentationPersonnel">
-                    <img className="" src={moi} alt=""/>
-                </div>
-                <div className="LienGITLINKCV">
-                    {/* LinkedIn */}
-                    <a
-                        href="https://fr.linkedin.com/in/ayman-hmimdi-93a712296"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="icon linkedin"
+        <motion.div
+            id="content"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+        >
+            <div className="hero-grid">
+                <div className="blocPresentationPersonnel glass">
+                    <motion.p
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.2 }}
                     >
-                        <FaLinkedin />
-                    </a>
-
-                    {/* CV */}
-                    <a className="monCV" href="/CV/AymanCV.pdf" download>
-                        Télécharger mon CV
-                    </a>
-
-                    {/* GitHub */}
-                    <a
-                        href="https://github.com/Lazmog"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="icon github"
+                        Salut, je suis
+                    </motion.p>
+                    <motion.h2
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.3 }}
                     >
-                        <FaGithub />
-                    </a>
+                        HMIMDI Ayman
+                    </motion.h2>
+                    <motion.p
+                        className="hero-subtitle"
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.4 }}
+                    >
+                        Apprenti Développeur Full Stack
+                    </motion.p>
                 </div>
 
+                <motion.div
+                    className="containerPresentationPersonnel"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 1, ease: "easeOut" }}
+                >
+                    <div className="image-overflow-container">
+                        <img className="hero-image" src={moi} alt="Ayman HMIMDI" />
+                    </div>
+                </motion.div>
             </div>
-        </>
 
+            <motion.div
+                className="LienGITLINKCV"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6 }}
+            >
+                <a
+                    href="https://fr.linkedin.com/in/ayman-hmimdi-93a712296"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="icon-link linkedin glass"
+                >
+                    <FaLinkedin />
+                </a>
+
+                <a className="monCV-btn" href="/CV/AymanCV.pdf" download>
+                    Télécharger mon CV
+                </a>
+
+                <a
+                    href="https://github.com/Lazmog"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="icon-link github glass"
+                >
+                    <FaGithub />
+                </a>
+            </motion.div>
+        </motion.div>
     )
 }
 
 function AproposDeMoi() {
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.2
+            }
+        }
+    };
+
+    const itemVariants = {
+        hidden: { y: 20, opacity: 0 },
+        visible: {
+            y: 0,
+            opacity: 1,
+            transition: { duration: 0.5, ease: "easeOut" }
+        }
+    };
+
+    const cards = [
+        {
+            title: "Formation",
+            icon: "school",
+            text: "Étudiant en BUT Informatique à l'IUT Lyon 1, spécialité Réalisation d'Applications."
+        },
+        {
+            title: "Expérience",
+            icon: "work",
+            text: "Stage de 12 semaines chez SRA Informatique sur l'ERP Sage X3."
+        },
+        {
+            title: "Vision",
+            icon: "security",
+            text: "Passionné par la cybersécurité et le développement d'applications robustes."
+        }
+    ];
+
     return (
-        <>
-            <div id="AproposDeMoi">
-                <h2>A propos de moi</h2>
-                <div className="AproposDeMoiDetails">
-                    <p>
-                        Passionné par la programmation et la sécurité informatique, je suis actuellement étudiant en BUT
-                        Informatique à l’IUT Lyon 1, spécialisation Réalisation d’Applications.
-                        Curieux, autonome et rigoureux, j’aime relever des défis et approfondir mes
-                        connaissances au fil des projets.
-                        Lors de mon stage de 12 semaines chez SRA Informatique, j’ai eu l’opportunité de travailler sur
-                        le développement d’un ERP sous Sage X3, ce qui m’a permis de renforcer ma logique de
-                        programmation et de découvrir un environnement professionnel exigeant.
-                        Si mon parcours est aujourd’hui orienté développement, je vise à me spécialiser à terme dans la
-                        cybersécurité, un domaine qui me passionne et dans lequel je souhaite m’investir pleinement.
-                    </p>
-                    <img src={Apropos} alt=""/>
+        <motion.section
+            id="AproposDeMoi"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+        >
+            <motion.h2 variants={itemVariants} className="section-title">À propos de moi</motion.h2>
+
+            <div className="apropos-grid">
+                <motion.div variants={itemVariants} className="apropos-main-card glass">
+                    <div className="apropos-image-wrapper">
+                        <img src={Apropos} alt="Ayman" className="apropos-img-new" />
+                        <div className="image-glow"></div>
+                    </div>
+                    <div className="apropos-bio">
+                        <h3>Qui suis-je ?</h3>
+                        <p>
+                            Curieux, autonome et rigoureux, j'aime transformer des idées complexes en solutions numériques élégantes.
+                            Mon parcours à l'IUT m'a permis de forger une base solide en développement, tout en nourrissant ma soif de défis techniques.
+                        </p>
+                        <motion.a
+                            href="#containerContact"
+                            className="btn-accent"
+                            whileHover={{ scale: 1.05 }}
+                            whileTap={{ scale: 0.95 }}
+                        >
+                            Discutons ensemble
+                        </motion.a>
+                    </div>
+                </motion.div>
+
+                <div className="apropos-info-cards">
+                    {cards.map((card, index) => (
+                        <motion.div
+                            key={index}
+                            variants={itemVariants}
+                            className="info-card glass"
+                            whileHover={{ y: -10, transition: { duration: 0.2 } }}
+                        >
+                            <div className="info-card-icon">
+                                <span className="material-symbols-outlined">{card.icon}</span>
+                            </div>
+                            <h4>{card.title}</h4>
+                            <p>{card.text}</p>
+                        </motion.div>
+                    ))}
                 </div>
-                <a href="#containerContact">Contactez moi</a>
             </div>
-        </>
-    )
+        </motion.section>
+    );
 }
 
 function MesCompetences() {
@@ -102,13 +202,17 @@ function MesCompetences() {
     });
 
     return (
-        <motion.div
+        <motion.section
+            id="MesCompetences"
             className="mesCompetencesContainer"
-            layout // ← ici pour animer les changements de taille du container
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
         >
-            <h2>Mes compétences</h2>
+            <h2 className="section-title">Mes compétences</h2>
 
-            <div className="filtreTechnos">
+            <div className="filtreTechnos glass">
                 {filtres.map((cat) => (
                     <h3 key={cat} onClick={() => setFiltreActif(cat)} className={filtreActif === cat ? "active" : ""}>
                         {cat}
@@ -116,31 +220,42 @@ function MesCompetences() {
                 ))}
             </div>
 
-            <motion.div className="mesCompetences" layout>
-                <AnimatePresence>
+            <div className="mesCompetences">
+                <AnimatePresence mode="popLayout">
                     {technologiesFiltrees.map((tech) => (
                         <motion.div
                             key={tech.title}
-                            className="cardCompetences"
-                            layout // ← ici aussi
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -30 }}
-                            transition={{ duration: 0.4, ease: "easeOut" }}
+                            className="cardCompetences glass"
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.9 }}
+                            whileHover={{
+                                y: -5,
+                                transition: { duration: 0.2 }
+                            }}
+                            transition={{ duration: 0.3 }}
                         >
                             <img src={tech.image} alt={tech.title} />
                             <p>{tech.title}</p>
+                            <div className="skill-level-gauge" title={`${tech.level}%`}>
+                                <motion.div
+                                    className="skill-level-fill"
+                                    initial={{ width: 0 }}
+                                    whileInView={{ width: `${tech.level}%` }}
+                                    viewport={{ once: true }}
+                                    transition={{ duration: 1, delay: 0.5 }}
+                                />
+                            </div>
                         </motion.div>
                     ))}
                 </AnimatePresence>
-            </motion.div>
-        </motion.div>
+            </div>
+        </motion.section>
     );
 }
 
 function MesProjets() {
     const [projetActif, setProjetActif] = useState(null);
-
     const [filtreActif, setFiltreActif] = useState("Tous");
 
     const filtres = ["Tous", "Personnel", "Académique", "Professionnel"];
@@ -151,9 +266,15 @@ function MesProjets() {
     });
 
     return (
-        <div id="MesProjets">
-            <h2>Mes projets</h2>
-            <div className="filtreProjets">
+        <motion.section
+            id="MesProjets"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+        >
+            <h2 className="section-title">Mes projets</h2>
+            <div className="filtreProjets glass">
                 {filtres.map((cat) => (
                     <h3
                         key={cat}
@@ -166,88 +287,106 @@ function MesProjets() {
             </div>
             <div className="MesProjetsContainer">
                 {projetsFiltres.map((projet) => (
-                    <div
-                        className="projetCard"
+                    <motion.div
+                        className="projetCard glass"
                         key={projet.id}
                         onClick={() => setProjetActif(projet)}
+                        whileHover={{ y: -10 }}
                     >
-                        <img src={projet.image} alt={projet.title} />
+                        <div className="project-img-wrapper">
+                            <img src={projet.image} alt={projet.title} />
+                        </div>
                         <h3>{projet.title}</h3>
-                    </div>
+                        <p className="project-category-tag">{projet.category}</p>
+                    </motion.div>
                 ))}
             </div>
 
-            {projetActif && (
-                <div className="modalBackdrop" onClick={() => setProjetActif(null)}>
-                    <div
-                        className="modalContent"
-                        onClick={(e) => e.stopPropagation()} // Évite la fermeture si on clique dans la modale
+            <AnimatePresence>
+                {projetActif && (
+                    <motion.div
+                        className="modalBackdrop"
+                        onClick={() => setProjetActif(null)}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
                     >
-                        <h1>{projetActif.title}</h1>
-
-                        <Swiper
-                            modules={[Navigation, Pagination]}
-                            navigation
-                            pagination={{ clickable: true }}
-                            className="swiper"
+                        <motion.div
+                            className="modalContent glass"
+                            onClick={(e) => e.stopPropagation()}
+                            initial={{ scale: 0.9, y: 20 }}
+                            animate={{ scale: 1, y: 0 }}
+                            exit={{ scale: 0.9, y: 20 }}
                         >
-                            {projetActif.images.map((img, index) => (
-                                <SwiperSlide key={index}>
-                                    <img src={img} alt={`${projetActif.title} ${index + 1}`} />
-                                </SwiperSlide>
-                            ))}
-                        </Swiper>
+                            <button className="close-modal" onClick={() => setProjetActif(null)}>×</button>
+                            <h1>{projetActif.title}</h1>
 
-                        <div className="descriptionProjet">
-                            <h3>Description</h3>
-                            <hr/>
-                            <p>{projetActif.description}</p>
-                        </div>
-
-                        <div className="technologiesUtiliser">
-                            <h3>Technologies utilisées</h3>
-                            <hr/>
-                            <div className="technos-list">
-                                {projetActif.technologiesUtiliser.map((logo, idx) => (
-                                    <img
-                                        key={idx}
-                                        src={logo}
-                                        alt={`Logo ${idx}`}     // → ou mieux : alt descriptif si tu as le nom
-                                        className="tech-logo"
-                                    />
+                            <Swiper
+                                modules={[Navigation, Pagination]}
+                                navigation
+                                pagination={{ clickable: true }}
+                                className="swiper"
+                            >
+                                {projetActif.images.map((img, index) => (
+                                    <SwiperSlide key={index}>
+                                        <img src={img} alt={`${projetActif.title} ${index + 1}`} />
+                                    </SwiperSlide>
                                 ))}
+                            </Swiper>
+
+                            <div className="modal-info-grid">
+                                <div className="descriptionProjet">
+                                    <h3>Description</h3>
+                                    <p>{projetActif.description}</p>
+                                </div>
+
+                                <div className="technologiesUtiliser">
+                                    <h3>Technologies</h3>
+                                    <div className="technos-list">
+                                        {projetActif.technologiesUtiliser.map((logo, idx) => (
+                                            <img
+                                                key={idx}
+                                                src={logo}
+                                                alt="tech"
+                                                className="tech-logo"
+                                            />
+                                        ))}
+                                    </div>
+                                </div>
                             </div>
-                        </div>
 
-                        {projetActif?.competencesAC?.length > 0 && (
-                            <div className="competencesRA">
-                                <h3>Compétences & AC du BUT</h3>
-                                <hr />
-                                <ul>
-                                    {projetActif.competencesAC.map((item, idx) => (
-                                        <li key={idx}>
-                                            <strong>{item.competence}</strong> — {item.ac}
-                                        </li>
-                                    ))}
-                                </ul>
+                            {projetActif?.competencesAC?.length > 0 && (
+                                <div className="competencesRA">
+                                    <h3>Compétences & AC du BUT</h3>
+                                    <div className="competences-list">
+                                        {projetActif.competencesAC.map((item, idx) => (
+                                            <div key={idx} className="competence-item">
+                                                <strong>{item.competence}</strong>
+                                                <p>{item.ac}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            <div className="modal-actions">
+                                {projetActif.github && (
+                                    <a href={projetActif.github} target="_blank" rel="noreferrer" className="modal-btn github">
+                                        <FaGithub /> GitHub
+                                    </a>
+                                )}
+
+                                {projetActif.site && (
+                                    <a className="modal-btn site" href={projetActif.site} target="_blank" rel="noreferrer">
+                                        Voir le site
+                                    </a>
+                                )}
                             </div>
-                        )}
-
-                        {projetActif.github && (
-                            <a href={projetActif.github} target="_blank" rel="noreferrer">
-                                Voir sur Git
-                            </a>
-                        )}
-
-                        {projetActif.site && (
-                            <a className="lienSite" href={projetActif.site} target="_blank" rel="noreferrer">
-                                Lien du site
-                            </a>
-                        )}
-                    </div>
-                </div>
-            )}
-        </div>
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </motion.section>
     );
 }
 
@@ -266,10 +405,8 @@ function Contact() {
             form.current,
             USER_ID
         ).then((result) => {
-            console.log(result.text);
             alert("Message envoyé !");
         }, (error) => {
-            console.log(error.text);
             alert("Erreur lors de l'envoi du message.");
         });
 
@@ -277,21 +414,43 @@ function Contact() {
     };
 
     return (
-        <>
-            <div id="containerContact">
-                <h2>Contactez moi</h2>
-                <div className="infoContact">
-                    <p>Contactez-moi ou envoyez-moi un e-mail directement à <span
-                        className="infoEmail">ayman.hmimdi300@gmail.com</span></p>
+        <motion.section
+            id="containerContact"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+        >
+            <h2 className="section-title">Contactez-moi</h2>
+            <div className="contact-wrapper glass">
+                <div className="contact-info">
+                    <h3>Discutons de votre projet</h3>
+                    <p>N'hésitez pas à me contacter directement par e-mail ou via ce formulaire.</p>
+                    <div className="email-badge glass">
+                        <span className="material-symbols-outlined">mail</span>
+                        ayman.hmimdi300@gmail.com
+                    </div>
                 </div>
                 <form className="formContact" ref={form} onSubmit={sendEmail}>
-                    <input type="text" name="user_name" placeholder="Votre nom" required />
-                    <input type="email" name="user_email" placeholder="Votre e-mail" required />
-                    <textarea name="message" cols="30" rows="10" placeholder="Votre message"></textarea>
-                    <button type="submit">Envoyez un message</button>
+                    <div className="form-group">
+                        <input type="text" name="user_name" placeholder="Votre nom" required />
+                    </div>
+                    <div className="form-group">
+                        <input type="email" name="user_email" placeholder="Votre e-mail" required />
+                    </div>
+                    <div className="form-group">
+                        <textarea name="message" placeholder="Votre message" required></textarea>
+                    </div>
+                    <motion.button
+                        type="submit"
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                    >
+                        Envoyer le message
+                    </motion.button>
                 </form>
             </div>
-        </>
+        </motion.section>
     )
 }
 
@@ -299,13 +458,15 @@ function Accueil() {
 
     return (
         <>
-            <Header/>
-            <Presentation/>
-            <AproposDeMoi/>
-            <MesCompetences/>
-            <MesProjets/>
-            <Contact/>
-            <Footer/>
+            <Header />
+            <main>
+                <Presentation />
+                <AproposDeMoi />
+                <MesCompetences />
+                <MesProjets />
+                <Contact />
+            </main>
+            <Footer />
         </>
     )
 }
