@@ -396,8 +396,12 @@ function Contact() {
     const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
     const USER_ID = import.meta.env.VITE_EMAILJS_USER_ID;
 
+    // Initialisation d'EmailJS avec la clé publique
+    emailjs.init(USER_ID);
+
     const sendEmail = (e) => {
         e.preventDefault();
+        console.log("EmailJS Params:", { SERVICE_ID, TEMPLATE_ID, USER_ID, form: form.current });
 
         emailjs.sendForm(
             SERVICE_ID,
