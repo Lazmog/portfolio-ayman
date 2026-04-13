@@ -1435,3 +1435,78 @@ main {
     font-size: 1.15rem;
   }
 }
+
+/* --- PREMIUM NOTIFICATIONS --- */
+.custom-notification {
+  position: fixed;
+  top: 6rem;
+  right: 2rem;
+  padding: 1.25rem 2rem;
+  padding-left: 1.5rem;
+  border-radius: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  z-index: 2100;
+  
+  /* Advanced Glassmorphism */
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  
+  /* Layered Premium Shadow */
+  box-shadow: 
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05),
+    0 20px 40px -10px rgba(0, 0, 0, 0.2);
+    
+  color: var(--text-main-color);
+  font-weight: 700;
+  min-width: 320px;
+}
+
+/* Left Accent Strip */
+.custom-notification::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15%;
+  height: 70%;
+  width: 5px;
+  border-radius: 0 5px 5px 0;
+}
+
+.custom-notification.success::before {
+  background: #22c55e;
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.6);
+}
+
+.custom-notification.error::before {
+  background: #ef4444;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
+}
+
+.notification-icon {
+  font-size: 1.75rem;
+}
+
+.custom-notification.success .notification-icon {
+  color: #22c55e;
+}
+
+.custom-notification.error .notification-icon {
+  color: #ef4444;
+}
+
+@media (max-width: 768px) {
+  .custom-notification {
+    top: 5.5rem;
+    left: 1rem;
+    right: 1rem;
+    min-width: unset;
+    padding: 1rem 1.5rem;
+    font-size: 0.95rem;
+    border-radius: 1rem;
+  }
+}

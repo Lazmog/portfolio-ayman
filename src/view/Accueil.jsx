@@ -396,12 +396,20 @@ function Contact() {
     const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
     const USER_ID = import.meta.env.VITE_EMAILJS_USER_ID;
 
+    const [notification, setNotification] = useState({ show: false, message: "", type: "" });
+
     // Initialisation d'EmailJS avec la clé publique
     emailjs.init(USER_ID);
 
+    const showNotification = (message, type) => {
+        setNotification({ show: true, message, type });
+        setTimeout(() => {
+            setNotification({ show: false, message: "", type: "" });
+        }, 5000);
+    };
+
     const sendEmail = (e) => {
         e.preventDefault();
-        console.log("EmailJS Params:", { SERVICE_ID, TEMPLATE_ID, USER_ID, form: form.current });
 
         emailjs.sendForm(
             SERVICE_ID,
@@ -409,12 +417,11 @@ function Contact() {
             form.current,
             USER_ID
         ).then((result) => {
-            alert("Message envoyé !");
+            showNotification("Message envoyé avec succès !", "success");
+            e.target.reset();
         }, (error) => {
-            alert("Erreur lors de l'envoi du message.");
+            showNotification("Erreur lors de l'envoi du message.", "error");
         });
-
-        e.target.reset();
     };
 
     return (
@@ -425,6 +432,23 @@ function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
         >
+            <AnimatePresence>
+                {notification.show && (
+                    <motion.div
+                        className={`custom-notification ${notification.type}`}
+                        initial={{ opacity: 0, x: 50, scale: 0.9 }}
+                        animate={{ opacity: 1, x: 0, scale: 1 }}
+                        exit={{ opacity: 0, x: 50, scale: 0.9 }}
+                        transition={{ type: "spring", damping: 20, stiffness: 100 }}
+                    >
+                        <span className="material-symbols-outlined notification-icon">
+                            {notification.type === "success" ? "check_circle" : "error"}
+                        </span>
+                        {notification.message}
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
             <h2 className="section-title">Contactez-moi</h2>
             <div className="contact-wrapper glass">
                 <div className="contact-info">
