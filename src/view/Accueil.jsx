@@ -127,11 +127,6 @@ function AproposDeMoi() {
             text: "Étudiant en BUT Informatique à l'IUT Lyon 1, spécialité Réalisation d'Applications."
         },
         {
-            title: "Expérience",
-            icon: "work",
-            text: "Stage de 12 semaines chez SRA Informatique sur l'ERP Sage X3."
-        },
-        {
             title: "Vision",
             icon: "security",
             text: "Passionné par la cybersécurité et le développement d'applications robustes."
