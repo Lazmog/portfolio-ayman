@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <!-- Dégradé principal -->
+    <linearGradient id="gradA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B82F6"></stop>
+      <stop offset="100%" stop-color="#1E40AF"></stop>
+    </linearGradient>
+
+    <!-- Ombre -->
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#000" flood-opacity="0.3"></feDropShadow>
+    </filter>
+
+    <!-- Effet lumière -->
+    <linearGradient id="light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.6"></stop>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+    </linearGradient>
+  </defs>
+
+  <!-- Fond -->
+  <rect width="64" height="64" rx="14" fill="#0F172A"></rect>
+
+  <!-- Lettre A avec ombre -->
+  <g filter="url(#shadow)">
+    <path d="M32 10L50 54H42L37.5 42H26.5L22 54H14L32 10ZM34.8 35L32 27.4L29.2 35H34.8Z" fill="url(#gradA)"></path>
+  </g>
+
+  <!-- Reflet -->
+  <path d="M32 10L50 54H42L37.5 42H26.5L22 54H14L32 10Z" fill="url(#light)" opacity="0.3"></path>
+</svg>

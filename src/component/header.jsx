@@ -49,6 +49,7 @@ function Header() {
                     <a href="#AproposDeMoi">À propos</a>
                     <a href="#MesCompetences">Mes compétences</a>
                     <a href="#MesProjets">Mes projets</a>
+                    <a href="#MesExperiences">Expériences</a>
                     <a href="#containerContact">Contact</a>
                 </nav>
 
@@ -81,6 +82,7 @@ function Header() {
                     <a href="#AproposDeMoi" onClick={() => setMobileMenuOpen(false)}>À propos</a>
                     <a href="#MesCompetences" onClick={() => setMobileMenuOpen(false)}>Mes compétences</a>
                     <a href="#MesProjets" onClick={() => setMobileMenuOpen(false)}>Mes projets</a>
+                    <a href="#MesExperiences" onClick={() => setMobileMenuOpen(false)}>Expériences</a>
                     <a href="#containerContact" onClick={() => setMobileMenuOpen(false)}>Contact</a>
                 </nav>
             </div>

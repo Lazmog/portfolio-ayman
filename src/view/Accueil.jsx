@@ -17,6 +17,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import projets from "../data/projets.js";
+import experiences from "../data/experiences.js";
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 
@@ -390,6 +391,152 @@ function MesProjets() {
     );
 }
 
+function MesExperiences() {
+    const containerVariants = {
+        hidden: { opacity: 0 },
+        visible: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.15
+            }
+        }
+    };
+
+    const itemVariants = {
+        hidden: { y: 30, opacity: 0 },
+        visible: {
+            y: 0,
+            opacity: 1,
+            transition: { duration: 0.6, ease: "easeOut" }
+        }
+    };
+
+    return (
+        <motion.section
+            id="MesExperiences"
+            className="mesExperiencesContainer"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+        >
+            <motion.h2 variants={itemVariants} className="section-title">Expériences</motion.h2>
+
+            {/* Section Ma progression */}
+            <motion.div variants={itemVariants} className="progression-summary glass">
+                <div className="progression-header">
+                    <span className="material-symbols-outlined icon-trending">insights</span>
+                    <h3>Ma progression & Montée en compétences</h3>
+                </div>
+                <p className="progression-text">
+                    Lors de mon stage, j'avais encore besoin d'accompagnement pour comprendre l'environnement Sage X3 et identifier les traitements à modifier, alors que pendant mon alternance j'ai progressivement appris à analyser les demandes et à prendre en charge des développements avec davantage d'autonomie.
+                </p>
+                <div className="progression-indicators">
+                    <div className="indicator-item">
+                        <div className="indicator-meta">
+                            <span className="indicator-label">Stage BUT2</span>
+                            <span className="indicator-status">Apprentissage & Découverte</span>
+                        </div>
+                        <div className="indicator-track">
+                            <motion.div 
+                                className="indicator-fill stage-fill" 
+                                initial={{ width: 0 }}
+                                whileInView={{ width: "45%" }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 1.2, ease: "easeOut", delay: 0.2 }}
+                            />
+                        </div>
+                    </div>
+                    <div className="indicator-item">
+                        <div className="indicator-meta">
+                            <span className="indicator-label">Alternance BUT3</span>
+                            <span className="indicator-status">Autonomie & Spécifiques ERP</span>
+                        </div>
+                        <div className="indicator-track">
+                            <motion.div 
+                                className="indicator-fill alternance-fill"
+                                initial={{ width: 0 }}
+                                whileInView={{ width: "95%" }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 1.2, ease: "easeOut", delay: 0.4 }}
+                            />
+                        </div>
+                    </div>
+                </div>
+            </motion.div>
+
+            {/* Grid des deux expériences */}
+            <div className="experiences-grid">
+                {experiences.map((exp) => (
+                    <motion.div
+                        key={exp.id}
+                        variants={itemVariants}
+                        className="experience-card glass"
+                        whileHover={{ y: -8, transition: { duration: 0.2 } }}
+                    >
+                        <div className="card-header-exp">
+                            <span className="badge-period glass">{exp.period}</span>
+                            <span className="company-logo-text">{exp.company}</span>
+                        </div>
+                        
+                        <h3 className="exp-title">{exp.title}</h3>
+                        <p className="exp-concept">{exp.concept}</p>
+
+                        {/* Timeline / Stepper de progression */}
+                        <div className="exp-stepper">
+                            <div className="stepper-line">
+                                <motion.div 
+                                    className="stepper-line-progress"
+                                    initial={{ scaleX: 0 }}
+                                    whileInView={{ scaleX: 1 }}
+                                    viewport={{ once: true }}
+                                    transition={{ duration: 1, ease: "easeOut", delay: 0.3 }}
+                                />
+                            </div>
+                            <div className="steps-container">
+                                {exp.steps.map((step, idx) => (
+                                    <div key={idx} className="step-item">
+                                        <div className="step-circle glass">
+                                            <span className="step-number">{idx + 1}</span>
+                                        </div>
+                                        <span className="step-label">{step}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Liste des détails / missions */}
+                        <div className="exp-details">
+                            <h4>Missions clés :</h4>
+                            <ul>
+                                {exp.details.map((detail, idx) => (
+                                    <li key={idx}>
+                                        <span className="material-symbols-outlined check-icon">check_circle</span>
+                                        <p>{detail}</p>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        {/* Technologies utilisées */}
+                        <div className="exp-tech-footer">
+                            <span className="tech-footer-label">Technologies</span>
+                            <div className="tech-badge-list">
+                                {exp.technologies.map((tech, idx) => (
+                                    <div key={idx} className="tech-badge glass" title={tech.name}>
+                                        <img src={tech.image} alt={tech.name} />
+                                        <span>{tech.name}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </motion.div>
+                ))}
+            </div>
+        </motion.section>
+    );
+}
+
 function Contact() {
     const form = useRef();
     const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
@@ -492,6 +639,7 @@ function Accueil() {
                 <AproposDeMoi />
                 <MesCompetences />
                 <MesProjets />
+                <MesExperiences />
                 <Contact />
             </main>
             <Footer />
