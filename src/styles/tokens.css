@@ -1,0 +1,100 @@
+/* =========================================================
+   DESIGN TOKENS — AYMAN HMIMDI ARCHITECTURAL SYSTEM
+   ========================================================= */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Core Surfaces */
+  --bg-primary: #08090c;
+  --bg-elevated: #111318;
+  --bg-surface: #151821;
+  --bg-surface-hover: #1b1f2b;
+  --bg-glass: rgba(17, 19, 24, 0.72);
+  --bg-overlay: rgba(8, 9, 12, 0.84);
+
+  /* Ink / Typography */
+  --text-primary: #f5f5f3;
+  --text-secondary: #969ba6;
+  --text-tertiary: #666c78;
+  --text-inverse: #08090c;
+
+  /* Brand & Metallic Accents */
+  --accent-electric: #395bff;
+  --accent-luminous: #729bff;
+  --accent-soft: rgba(57, 91, 255, 0.14);
+  --accent-glow: rgba(57, 91, 255, 0.32);
+
+  /* Chrome & Hairlines */
+  --chrome-gradient: linear-gradient(135deg, #f7f8fa 0%, #9fa7b5 48%, #ffffff 74%, #7e8797 100%);
+  --border-subtle: rgba(245, 245, 243, 0.08);
+  --border-medium: rgba(245, 245, 243, 0.16);
+  --border-strong: rgba(245, 245, 243, 0.28);
+
+  /* Architect Blueprint Overlay */
+  --blueprint-line: rgba(114, 155, 255, 0.26);
+  --blueprint-accent: #729bff;
+
+  /* Fonts */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout & Spacing */
+  --container-max: 1400px;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section-py: clamp(6rem, 11vh, 10rem);
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-subtle: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  --shadow-elevated: 0 28px 70px -24px rgba(0, 0, 0, 0.72);
+
+  /* Z-index layers */
+  --z-bg-canvas: 0;
+  --z-content: 10;
+  --z-architect: 40;
+  --z-nav: 60;
+  --z-modal: 80;
+  --z-intro: 95;
+  --z-cursor: 120;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-primary: #f5f5f3;
+  --bg-elevated: #ecece8;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f0f1ee;
+  --bg-glass: rgba(245, 245, 243, 0.78);
+  --bg-overlay: rgba(245, 245, 243, 0.88);
+
+  --text-primary: #0b0d12;
+  --text-secondary: #4e5461;
+  --text-tertiary: #787f8d;
+  --text-inverse: #f5f5f3;
+
+  --accent-electric: #2747e8;
+  --accent-luminous: #395bff;
+  --accent-soft: rgba(39, 71, 232, 0.1);
+  --accent-glow: rgba(39, 71, 232, 0.22);
+
+  --chrome-gradient: linear-gradient(135deg, #10131a 0%, #505868 48%, #0b0d12 76%, #6a7385 100%);
+  --border-subtle: rgba(11, 13, 18, 0.09);
+  --border-medium: rgba(11, 13, 18, 0.18);
+  --border-strong: rgba(11, 13, 18, 0.3);
+
+  --blueprint-line: rgba(39, 71, 232, 0.22);
+  --blueprint-accent: #2747e8;
+
+  --shadow-subtle: 0 12px 32px -14px rgba(11, 13, 18, 0.12);
+  --shadow-elevated: 0 28px 70px -24px rgba(11, 13, 18, 0.18);
+}

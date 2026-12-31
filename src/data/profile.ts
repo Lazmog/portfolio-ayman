@@ -1,0 +1,62 @@
+export const PROFILE = {
+  firstName: 'Ayman',
+  lastName: 'HMIMDI',
+  fullName: 'Ayman HMIMDI',
+  monogram: 'AH',
+  roleHeadline: 'Élève ingénieur en informatique',
+  roleSublines: ['Développement Full Stack', 'Systèmes & Cybersécurité'],
+  location: 'Lyon, France',
+  coordinates: '45.7640° N, 4.8357° E',
+  company: 'SRA Informatique',
+  schoolCurrent: 'CPE Lyon — Cycle Ingénieur IRC (Alternance)',
+  schoolPrevious: "IUT Lyon 1 — BUT Informatique (Réalisation d'Applications)",
+  email: 'ayman.hmimdi300@gmail.com',
+  github: 'https://github.com/Lazmog',
+  linkedin: 'https://fr.linkedin.com/in/ayman-hmimdi-93a712296',
+  cvUrl: '/CV/AymanCV.pdf',
+  cvFilename: 'CV_Ayman_HMIMDI.pdf',
+  domains: [
+    'Développement Full Stack',
+    "Développement d'applications",
+    'ERP Sage X3',
+    'Infrastructure informatique',
+    'Systèmes & Réseaux',
+    'Cybersécurité',
+    'Virtualisation',
+    'Automatisation',
+  ],
+  aboutStatements: [
+    {
+      index: '01',
+      label: 'Origine',
+      text: "Formé au BUT Informatique à l'IUT Lyon 1 en Réalisation d'Applications, j'ai construit des bases solides en architecture logicielle et développement Full Stack.",
+    },
+    {
+      index: '02',
+      label: 'Terrain',
+      text: "En stage puis en alternance chez SRA Informatique, j'ai conçu et maintenu des solutions métiers critiques sur l'ERP Sage X3, jusqu'à prendre en charge des modules complets en autonomie.",
+    },
+    {
+      index: '03',
+      label: 'Trajectoire',
+      text: "Aujourd'hui élève ingénieur IRC à CPE Lyon en alternance, je fais converger mon expérience applicative vers les infrastructures, les systèmes, les réseaux et la cybersécurité.",
+    },
+  ],
+  pillars: [
+    {
+      code: 'SYS.01',
+      title: 'Ingénierie Applicative',
+      summary: 'Conception Full Stack, interfaces soignées et développements ERP Sage X3 / L4G éprouvés en production.',
+    },
+    {
+      code: 'NET.02',
+      title: 'Infrastructures & Réseaux',
+      summary: 'Administration Linux et Windows, virtualisation, routage, services réseau et automatisation.',
+    },
+    {
+      code: 'SEC.03',
+      title: 'Approche Cybersécurité',
+      summary: 'Sécurisation des architectures, bonnes pratiques de conception, chiffrement et rigueur opérationnelle.',
+    },
+  ],
+} as const;

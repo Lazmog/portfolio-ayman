@@ -1,31 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <!-- Dégradé principal -->
-    <linearGradient id="gradA" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#3B82F6"></stop>
-      <stop offset="100%" stop-color="#1E40AF"></stop>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F5F3" />
+      <stop offset="50%" stop-color="#969BA6" />
+      <stop offset="100%" stop-color="#E4E7EE" />
     </linearGradient>
-
-    <!-- Ombre -->
-    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
-      <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#000" flood-opacity="0.3"></feDropShadow>
-    </filter>
-
-    <!-- Effet lumière -->
-    <linearGradient id="light" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.6"></stop>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+    <linearGradient id="cobalt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#729BFF" />
+      <stop offset="100%" stop-color="#395BFF" />
     </linearGradient>
   </defs>
-
-  <!-- Fond -->
-  <rect width="64" height="64" rx="14" fill="#0F172A"></rect>
-
-  <!-- Lettre A avec ombre -->
-  <g filter="url(#shadow)">
-    <path d="M32 10L50 54H42L37.5 42H26.5L22 54H14L32 10ZM34.8 35L32 27.4L29.2 35H34.8Z" fill="url(#gradA)"></path>
-  </g>
-
-  <!-- Reflet -->
-  <path d="M32 10L50 54H42L37.5 42H26.5L22 54H14L32 10Z" fill="url(#light)" opacity="0.3"></path>
+  <rect width="64" height="64" rx="14" fill="#08090C" />
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+  <path d="M11 48L22 16H27L35 48H29.6L28 40.5H19.1L17.1 48H11ZM20.5 35.8H26.8L24.2 23.6L20.5 35.8Z" fill="url(#metal)" />
+  <path d="M37 16H42.2V29.5H49.3V16H54.5V48H49.3V34.2H42.2V48H37V16Z" fill="url(#cobalt)" />
 </svg>
